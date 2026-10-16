@@ -59,7 +59,7 @@ export default function ProfileDesktop() {
       name: 'interests', 
       type: 'file', 
       defaultPosition: { top: '45%', left: '7%' }, 
-      defaultSize: { width: '460px', height: '240px' } 
+      defaultSize: { width: '460px', height: '280px' } 
     },
     { 
       id: 'contacts', 
@@ -194,6 +194,12 @@ function AboutContents() {
           shape both the vision and implementation of digital products. I enjoy
           building purposeful experiences that feel playful, immersive, and
           intentional that leaves a lasting impression.
+          <br></br>
+          <br></br>
+          <br></br>
+          <br></br>
+          <br></br>
+          <br></br>Though, above all, I've always wanted to be a music composer/producer :)
         </p>
       </div>
     </div>
@@ -274,16 +280,16 @@ function InterestsContents() {
     <div className='full p-4 hidden title-bg'>
       <div className='scroll-container p-10 text-bg border'>
         <p>
-          <strong>Music</strong> has always been something I hold dear. I always
-          find myself playing the piano whenever I feel emotional. I've only
-          recently started exploring DAWs, but you can find me <a href='https://soundcloud.com/graciella-782512333' target='_blank' id='mySoundCloud'>here.</a>
+          <strong>Music</strong> has always been something I hold dear. I
+          find myself playing the piano when I feel emotional or in need to let something out. I've only
+          recently started exploring DAWs, but you can check out whatever I've wrote <a href='https://soundcloud.com/graciella-782512333' target='_blank' id='mySoundCloud'>here.</a> or click on the CD icon on the top right panel.
           <br></br>
           <br></br>I wouldn't say I'm obsessed, but my gallery is quite filled
-          with <strong>photos</strong> of the sky, mainly the moon. You can view
-          the photos in my gallery.
+          with <strong>photos</strong> of the sky; mostly the moon. You'll be able to view
+          the photos in my gallery located in the documentations desktop.
           <br></br>
           <br></br>Other than that, I enjoy playing <strong>games</strong> with my
-          close friends on the weekends :)
+          close friends on the weekends. I especially enjoy friendslop and cozy games :D
         </p>
       </div>
     </div>
