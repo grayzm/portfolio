@@ -14,7 +14,7 @@ import practiceBts from '../../assets/visuals/randrum/practice-bts.webp';
 import createBts from '../../assets/visuals/randrum/create-bts.webp';
 import demoVid from '../../assets/visuals/randrum/demo.mp4';
 
-export default function Randrum({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
+export default function Randrum({ folderId, folderName, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
     const sounds = useSoundFX();
 
     const tools = ['Swift', 'SwiftUI', 'XCode', 'Git', 'GitHub', 'Logic Pro'];

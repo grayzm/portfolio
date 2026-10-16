@@ -2,6 +2,7 @@ import React from 'react';
 import '../styles/ProjectsDesktop.css'
 import { useSoundFX } from './useSoundFX.jsx';
 import { AnimatePresence } from 'motion/react';
+import { useDesktop } from './DesktopContext.jsx';
 
 import randrumIcon from '../assets/icons/randrum.png';
 import soonIcon from '../assets/icons/soon.png';
@@ -19,6 +20,8 @@ import BirdboxContents from '../components/project-components/Birdbox.jsx';
 import RhysleepContents from '../components/project-components/Rhysleep.jsx';
 
 export default function ProjectsDesktop() {
+
+    const { currentDesktop, setCurrentDesktop, desktops, setDesktops } = useDesktop();
 
     const sounds = useSoundFX();
 
@@ -91,6 +94,27 @@ export default function ProjectsDesktop() {
 
     const [openFolders, setOpenFolders] = React.useState([]);
 
+    React.useEffect(() => {
+        console.log('openFolders:', openFolders);
+        
+        setDesktops(prev =>
+            prev.map(desktop => {
+                if (desktop.id === 'projects') {
+                    desktop.windows.map((window) => {
+                        if (window.id === 'randrum') {
+                            [...prev, {isOpened: true}]
+                        }
+                        return window
+                    })
+                }
+                return desktop
+            })
+        )
+
+        const projectsDesktop = desktops.find(desktop => desktop.id === 'projects');
+        console.log('projectsDesktop:', projectsDesktop.windows);
+    },[openFolders]);
+
     const highestZIndex = React.useRef(5);
 
     const openFolder = (folder) => {
@@ -126,10 +150,6 @@ export default function ProjectsDesktop() {
     const closeFolder = (folderName) => {
         setOpenFolders((prev) => prev.filter((folder) => folder.name !== folderName));
     };
-
-    React.useEffect(() => {
-        console.log("State updated successfully:", openFolders);
-    }, [openFolders]);
 
     return (
         <div className='projects-desktop'>

@@ -51,10 +51,12 @@ export default function MusicPlayer() {
         return `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
     }
 
+    // REMINDER: Overflow still doesn't work, check again later
     React.useEffect(() => {
         const checkOverflow = () => {
             if (containerRef.current && textRef.current) {
                 const hasOverflow = textRef.current.offsetWidth > containerRef.current.clientWidth;
+                console.log(hasOverflow);
                 setIsOverflowing(hasOverflow);
             }
         };
@@ -73,7 +75,7 @@ export default function MusicPlayer() {
         <>
             <div className='music-player'>
 
-                <div className='music-title' ref={containerRef}>
+                <div className='music-title'>
                     {!playListIsOpened && (
                         <div className='music-gif' style={{ backgroundImage: `url(${theme === 'dark' ? animationWhite : animationBlack})`}}></div>
                     )}
@@ -84,6 +86,7 @@ export default function MusicPlayer() {
                                     <div 
                                         key={track.id}
                                         className={`playlist-title ${isSelected === track.title ? 'selected' : ''}`}
+                                        ref={containerRef}
                                     >
                                         <div 
                                             className={`ticker-content ${isOverflowing ? 'animate' : ''}`}
@@ -96,11 +99,9 @@ export default function MusicPlayer() {
                                                 <p>{track.title}</p>
                                             )}
                                         </div>
-                                        {/* {isSelected === track.title ? (
-                                            <AudioLines strokeWidth={1.8} size={13}/>)
-                                            : ( <PlayIcon width={14} height={14} style={{ cursor: 'pointer' }}/> )
-                                        } */}
-                                        <ChevronRight strokeWidth={1.8} size={13} />
+                                        <div className='flex align-c'>
+                                            <ChevronRight strokeWidth={1.8} size={13} />
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -108,8 +109,8 @@ export default function MusicPlayer() {
                     )}
                 </div>
 
-                <div className='music-title' ref={containerRef}>
-                    <div className='flex full hidden just-c' style={{ padding: '0 2px' }}>
+                <div className='music-title'>
+                    <div className='flex full hidden just-c' ref={containerRef} style={{ padding: '0 2px' }}>
                         <div className={`ticker-content ${isOverflowing ? 'animate' : 'center'}`}>
                             <p ref={textRef}>{currentTrack.title}</p>
                             {isOverflowing && (
@@ -184,7 +185,8 @@ export default function MusicPlayer() {
                     <div className='vertical-line'></div>
                     <div 
                         className='music-btn'
-                        style={{ color: `${!isShuffled ? 'color-mix(in srgb, var(--text) 40%, transparent)' : 'var(--text)'}` }}
+                        // style={{ color: `${!isShuffled ? 'color-mix(in srgb, var(--text) 40%, transparent)' : 'var(--text)'}` }}
+                        style={{ color: `${!isShuffled ? 'var(--text)' : 'var(--accent)'}`}}
                         onMouseDown={() => {
                             handleShuffle();
                             sounds.playType();

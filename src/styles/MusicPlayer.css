@@ -50,6 +50,8 @@
     width: 100%;
     align-items: center;
     white-space: nowrap;
+    overflow: hidden;
+    /* background-color: pink; */
 }
 
 .ticker-content.center {
@@ -79,11 +81,13 @@
 
 .playlist-title {
     display: flex;
+    flex-shrink: 0;
     width: 100%;
     align-items: center;
     justify-content: space-between;
     padding: 2px;
     cursor: pointer;
+    /* background-color: cadetblue; */
 }
 .playlist-title.selected {
     background: var(--text);

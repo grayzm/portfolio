@@ -2,6 +2,7 @@ import React from 'react';
 import '../styles/ProfileDesktop.css';
 import { useTheme } from './Theme.jsx';
 import { useSoundFX } from './useSoundFX.jsx';
+import { DesktopProvider } from './DesktopContext.jsx';
 import { motion, AnimatePresence } from 'motion/react';
 import Window from '../components/Window.jsx';
 
@@ -274,8 +275,8 @@ function InterestsContents() {
       <div className='scroll-container p-10 text-bg border'>
         <p>
           <strong>Music</strong> has always been something I hold dear. I always
-          find myself playing the piano and whenever I feel emotional. I've only
-          recently started exploring DAWs, but you can find me here.
+          find myself playing the piano whenever I feel emotional. I've only
+          recently started exploring DAWs, but you can find me <a href='https://soundcloud.com/graciella-782512333' target='_blank' id='mySoundCloud'>here.</a>
           <br></br>
           <br></br>I wouldn't say I'm obsessed, but my gallery is quite filled
           with <strong>photos</strong> of the sky, mainly the moon. You can view

@@ -5,6 +5,12 @@ import soonEnding from '../assets/music/soon-ending.mp3';
 import streetSwipe from '../assets/music/street-swipe.mp3';
 import birdBoxLobby from '../assets/music/birdbox-lobby.mp3';
 import birdBoxBattle from '../assets/music/birdbox-battle.mp3';
+import offBeachBGM from '../assets/music/off-beach-bgm.mp3';
+import beachJam from '../assets/music/off-beach-beach-jam.mp3';
+import orange from '../assets/music/off-beach-orange.mp3';
+import youngNight from '../assets/music/off-beach-young-night.mp3';
+import farewell from '../assets/music/off-beach-farewell.mp3';
+
 import { select } from 'motion/react-client';
 
 const AudioContext = React.createContext();
@@ -36,6 +42,31 @@ export function AudioProvider({children}) {
             title: 'Birdbox Battle', 
             src: birdBoxBattle,
         },
+        { 
+            id: 'ob', 
+            title: 'Off Beach', 
+            src: offBeachBGM,
+        },
+        { 
+            id: 'obbj', 
+            title: 'Beach Jam', 
+            src: beachJam,
+        },
+        { 
+            id: 'obo', 
+            title: 'Orange', 
+            src: orange,
+        },
+        { 
+            id: 'obyn', 
+            title: 'Young Night', 
+            src: youngNight,
+        },
+        { 
+            id: 'obf', 
+            title: 'Farewell', 
+            src: farewell,
+        },
     ]
     
     const [currentPlaylist, setCurrentPlaylist] = React.useState(projectsPlaylist);
@@ -65,9 +96,9 @@ export function AudioProvider({children}) {
         setIsPlaying(!isPlaying);
     };
 
-    const handleNext = () => {
+    const handleNext = React.useCallback(() => {
         setCurrentIndex((prev) => (prev + 1) % currentPlaylist.length);
-    };
+    }, [currentPlaylist.length]);
     
     const handleShuffle = () => {
         setIsShuffled(!isShuffled);
@@ -79,26 +110,37 @@ export function AudioProvider({children}) {
         setProgress(newTime);
     }
 
-    const handleSelect = () => {
-        
-    }
-
-    // PLAY AND PAUSE
     React.useEffect(() => {
+        if (!audioRef.current) return;
+
         audioRef.current.src = currentTrack.src;
+        audioRef.current.load();
+
+        setProgress(0);
+        setDuation(0);
     }, [currentTrack.src]);
 
+    // PLAY AND PAUSE
     React.useEffect(() => {
         if (!audioRef.current) return;
 
         if (isPlaying) {
             audioRef.current.play().catch(console.error);
-            audioRef.current.loop = true;
         } else {
             audioRef.current.pause();
         }
     }, [isPlaying, currentTrack.src]);
 
+    // AUTO NEXT WHEN TRACK ENDS
+    React.useEffect(() => {
+        if (!audioRef.current) return;
+
+        audioRef.current.addEventListener('ended', handleNext);
+
+        return () => {
+            audioRef.current.removeEventListener('ended', handleNext);
+        };
+    }, [handleNext]);
 
     // SEEK BAR
     React.useEffect(() => {
@@ -135,16 +177,17 @@ export function AudioProvider({children}) {
 
     // SHUFFLE 
     React.useEffect(() => {
-        if (isShuffled) {
-            const shuffledPlaylist = shuffle(projectsPlaylist);
-            const playingTrack = currentTrack.title;
-            // console.log(`playingTrack: ${playingTrack}`);
+        const playingTrack = currentTrack;
 
-            setCurrentPlaylist(shuffledPlaylist);
-            setCurrentIndex(shuffledPlaylist.findIndex(track => track.title === playingTrack));
-        } else {
-            setCurrentPlaylist(projectsPlaylist);
-        }
+        const newPlaylist = isShuffled 
+            ? shuffle(projectsPlaylist)
+            : projectsPlaylist;
+        
+        setCurrentPlaylist(newPlaylist);
+
+        setCurrentIndex(
+            newPlaylist.findIndex(track => track.id === playingTrack.id)
+        );
     }, [isShuffled]);
     
     function shuffle(playlist) {

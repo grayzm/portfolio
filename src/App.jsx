@@ -2,6 +2,7 @@ import React from 'react'
 import './App.css'
 import { ThemeProvider } from './components/Theme.jsx';
 import { AudioProvider } from './components/AudioContext.jsx';
+import { DesktopProvider } from './components/DesktopContext.jsx';
 import TopPanel from './components/TopPanel.jsx';
 import Dock from './components/Dock.jsx';
 
@@ -16,11 +17,11 @@ import PlaygroundDesktop from './components/PlaygroundDesktop.jsx';
 function App() {
 
   const desktops = [
-    { name: 'about', icon: IdCard, isLocked: false },
-    { name: 'projects', icon: BriefcaseBusiness, isLocked: false },
-    { name: 'playground', icon: Gamepad2, isLocked: false },
-    { name: 'documentations', icon: LibraryBig, isLocked: false },
-    { name: 'locked', icon: Lock, isLocked: true}
+    { id: 'about', name: 'about', icon: IdCard, isLocked: false },
+    { id: 'projects', name: 'projects', icon: BriefcaseBusiness, isLocked: false },
+    { id: 'playground', name: 'playground', icon: Gamepad2, isLocked: false },
+    { id: 'documentations', name: 'documentations', icon: LibraryBig, isLocked: false },
+    { id: 'locked', name: 'locked', icon: Lock, isLocked: true}
   ];
 
   const desktopComponents = {
@@ -35,17 +36,19 @@ function App() {
     <div className='app-container'>
       <ThemeProvider>
         <AudioProvider>
-          <TopPanel />
-          <div className='main'>
-            <Dock 
-              desktopList={desktops}
-              activeDesktop={activeDesktop}
-              setActiveDesktop={setActiveDesktop}
-            />
-            <div className='desktop-container'>
-              {desktopComponents[activeDesktop] || <UnderConstruction />}
+          <DesktopProvider>
+            <TopPanel />
+            <div className='main'>
+              <Dock 
+                desktopList={desktops}
+                activeDesktop={activeDesktop}
+                setActiveDesktop={setActiveDesktop}
+              />
+              <div className='desktop-container'>
+                {desktopComponents[activeDesktop] || <UnderConstruction />}
+              </div>
             </div>
-          </div>
+          </DesktopProvider>
         </AudioProvider>
       </ThemeProvider>
     </div>
