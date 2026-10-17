@@ -59,7 +59,7 @@ export default function ProfileDesktop() {
       name: 'interests', 
       type: 'file', 
       defaultPosition: { top: '45%', left: '7%' }, 
-      defaultSize: { width: '460px', height: '280px' } 
+      defaultSize: { width: '460px', height: '284px' } 
     },
     { 
       id: 'contacts', 
@@ -90,24 +90,19 @@ export default function ProfileDesktop() {
   const highestZIndex = React.useRef(5);
 
   const openFolder = (folder) => {
+      const isOpened = openFolders.some((f) => f.name === folder.name);
+
       highestZIndex.current += 1;
-      
-      setOpenFolders((prev) => {
-          const isOpened = prev.some((f) => f.name === folder.name);
 
-          if (!isOpened) {
-            sounds.playClick();
-            return [...prev, {...folder, zIndex: highestZIndex.current }];
-          } else {
-            bringToFront(folder.name);
-          }
+      if (isOpened) {
+        bringToFront(folder.name);
+        triggerShake(folder.name);
+        return
+      }
 
-          return prev.map((f) =>
-              f.name === folder.name
-                  ? { ...f, zIndex: highestZIndex.current }
-                  : f
-          );
-      });
+      sounds.playClick();
+
+      setOpenFolders((prev) => [...prev, {...folder, zIndex: highestZIndex.current }]);
   };
 
   const bringToFront = (folderName) => {
@@ -119,7 +114,19 @@ export default function ProfileDesktop() {
                     : folder
             )
         )
-    }
+  }
+
+  const [shakeFolder, setShakeFolder] = React.useState(null)
+  function triggerShake(folderName) {
+    const isOpened = openFolders.some ((f) => f.name === folderName);
+
+    if (!isOpened) return
+
+    setShakeFolder(folderName);
+    setTimeout(() => {
+        setShakeFolder(null)
+    }, 400);
+  }
 
   const closeFolder = (folderName) => {
     setOpenFolders((prev) => prev.filter((folder) => folder.name !== folderName));
@@ -168,6 +175,7 @@ export default function ProfileDesktop() {
                 defaultSize={folder.defaultSize}
                 localZIndex={folder.zIndex || 5}
                 bringToFront={() => bringToFront(folder.name)}
+                isShaking={shakeFolder === folder.name}
               >
                 <SelectedContent />
               </Window>

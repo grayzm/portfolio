@@ -29,7 +29,7 @@ import headbutt from '../../assets/visuals/birdbox/assets/headbutt.gif';
 import topHit from '../../assets/visuals/birdbox/assets/top-hit.gif';
 import middleLowHit from '../../assets/visuals/birdbox/assets/middle-low-hit.gif';
 
-export default function Birdbox({ folderId, folderName, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
+export default function Birdbox({ folderId, folderName, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
     const sounds = useSoundFX();
     const { theme } = useTheme();
 
@@ -80,6 +80,7 @@ export default function Birdbox({ folderId, folderName, closeFolder, defaultPosi
                 defaultSize={defaultSize}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
+                isShaking={isShaking}
             >
                 <div className={`project-container p-4 title-bg ${infoPanelIsActive ? 'info-panel-active' : ''}`}>
                     {infoPanelIsActive && (

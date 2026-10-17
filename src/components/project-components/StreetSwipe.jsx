@@ -20,7 +20,7 @@ import environment from '../../assets/visuals/street-swipe/assets/environment.we
 import ui from '../../assets/visuals/street-swipe/assets/ui.webp';
 import animations from '../../assets/visuals/street-swipe/assets/animations.mp4';
 
-export default function StreetSwipe({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
+export default function StreetSwipe({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
     const sounds = useSoundFX();
 
     const contributions = ['Asset production', 'UI/UX design', 'Music composition', 'Concept Development', 'Quality assurance'];
@@ -70,6 +70,7 @@ export default function StreetSwipe({ folderName, key, closeFolder, defaultPosit
                 defaultSize={defaultSize}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
+                isShaking={isShaking}
             >
                 <div className={`project-container p-4 title-bg ${infoPanelIsActive ? 'info-panel-active' : ''}`}>
                     {infoPanelIsActive && (

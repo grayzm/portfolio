@@ -90,7 +90,7 @@ export function DesktopProvider({children}) {
                 currentDesktop,
                 setCurrentDesktop,
                 desktops,
-                setDesktops
+                setDesktops,
             }}
         >
             {children}

@@ -118,22 +118,19 @@ export default function ProjectsDesktop() {
     const highestZIndex = React.useRef(5);
 
     const openFolder = (folder) => {
+        const isOpened = openFolders.some((f) => f.name === folder.name);
+
         highestZIndex.current += 1;
-        
-        setOpenFolders((prev) => {
-            const isOpened = prev.some((f) => f.name === folder.name);
 
-            if (!isOpened) {
-                sounds.playClick();
-                return [...prev, {...folder, zIndex: highestZIndex.current }];
-            }
+        if (isOpened) {
+            bringToFront(folder.name);
+            triggerShake(folder.name);
+            return
+        }
 
-            return prev.map((f) =>
-                f.name === folder.name
-                    ? { ...f, zIndex: highestZIndex.current }
-                    : f
-            );
-        });
+        sounds.playClick();
+
+        setOpenFolders((prev) => [...prev, {...folder, zIndex: highestZIndex.current }]);
     };
 
     const bringToFront = (folderName) => {
@@ -145,6 +142,18 @@ export default function ProjectsDesktop() {
                     : folder
             )
         )
+    }
+
+    const [shakeFolder, setShakeFolder] = React.useState(null)
+        function triggerShake(folderName) {
+            const isOpened = openFolders.some ((f) => f.name === folderName);
+        
+            if (!isOpened) return
+        
+            setShakeFolder(folderName);
+            setTimeout(() => {
+                setShakeFolder(null)
+            }, 400);
     }
 
     const closeFolder = (folderName) => {
@@ -192,6 +201,7 @@ export default function ProjectsDesktop() {
                                 defaultSize={folder.defaultSize}
                                 localZIndex={folder.zIndex || 5}
                                 bringToFront={() => bringToFront(folder.name)}
+                                isShaking={shakeFolder === folder.name}
                             />
                         )
                     })}

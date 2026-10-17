@@ -23,7 +23,7 @@ import approvals from '../../assets/visuals/ubook/process/approvals.webp';
 import bookings from '../../assets/visuals/ubook/process/bookings.webp';
 import meetingRooms from '../../assets/visuals/ubook/process/meeting-rooms.webp';
 
-export default function UBook({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
+export default function UBook({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
     const sounds = useSoundFX();
 
     const contributions = ['UX research', 'UI design', 'Hi-fi protoyping', 'Quality assurance'];
@@ -73,6 +73,7 @@ export default function UBook({ folderName, key, closeFolder, defaultPosition, d
                 defaultSize={defaultSize}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
+                isShaking={isShaking}
             >
                 <div className={`project-container p-4 title-bg ${infoPanelIsActive ? 'info-panel-active' : ''}`}>
                     {infoPanelIsActive && (

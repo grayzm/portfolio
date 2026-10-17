@@ -14,6 +14,7 @@ export default function Window({
     windowButtons,
     localZIndex,
     bringToFront,
+    isShaking
 }) {
     
     const windowRef = React.useRef(null);
@@ -108,6 +109,7 @@ export default function Window({
                 width: size.width, 
                 height: size.height, 
                 zIndex: localZIndex,
+                animation: isShaking ? 'shake 0.4s ease-in-out' : 'none'
             }}
         >
             <div 

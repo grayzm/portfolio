@@ -32,7 +32,7 @@ import therapy from '../../assets/visuals/rhysleep/process/therapy.webp';
 import breathingOld from '../../assets/visuals/rhysleep/process/breathing.webp';
 import whiteNoise from '../../assets/visuals/rhysleep/process/white-noise.webp';
 
-export default function Rhysleep({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront }) {
+export default function Rhysleep({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
     const sounds = useSoundFX();
 
     const contributions = ['UX research', 'UI design', 'Hi-fi protoyping', 'Quality assurance'];
@@ -82,6 +82,7 @@ export default function Rhysleep({ folderName, key, closeFolder, defaultPosition
                 defaultSize={defaultSize}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
+                isShaking={isShaking}
             >
                 <div className={`project-container p-4 title-bg ${infoPanelIsActive ? 'info-panel-active' : ''}`}>
                     {infoPanelIsActive && (
