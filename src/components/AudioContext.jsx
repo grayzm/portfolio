@@ -10,6 +10,9 @@ import beachJam from '../assets/music/off-beach-beach-jam.mp3';
 import orange from '../assets/music/off-beach-orange.mp3';
 import youngNight from '../assets/music/off-beach-young-night.mp3';
 import farewell from '../assets/music/off-beach-farewell.mp3';
+import cat1 from '../assets/music/catmouflage1.mp3';
+import cat2 from '../assets/music/catmouflage3.mp3';
+import cat3 from '../assets/music/catmouflage4.mp3';
 
 import { select } from 'motion/react-client';
 
@@ -67,6 +70,21 @@ export function AudioProvider({children}) {
             title: 'Farewell', 
             src: farewell,
         },
+        {
+            id:'ctmflg1',
+            title: 'Catmouflage Theme 1',
+            src: cat1,
+        },
+        {
+            id:'ctmflg2',
+            title: 'Catmouflage Theme 2',
+            src: cat2,
+        },
+        {
+            id:'ctmflg3',
+            title: 'Catmouflage Gameplay',
+            src: cat3,
+        },
     ]
     
     const [currentPlaylist, setCurrentPlaylist] = React.useState(projectsPlaylist);
@@ -79,10 +97,6 @@ export function AudioProvider({children}) {
     const [isShuffled, setIsShuffled] = React.useState(false);
     const audioRef = React.useRef(new Audio());
     const percentage = audioRef.current.duration > 0 ? (progress / audioRef.current.duration) * 100 : 0;
-
-    // React.useEffect(() => {
-    //     console.log(`currentTrack: ${currentTrack}`);
-    // }, [currentTrack]);
 
     const handlePrev = () => {
         if (progress <= 2) {

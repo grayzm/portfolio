@@ -1,6 +1,7 @@
 import React from 'react';
 import '../styles/Code.css'
 import Code from './Code.jsx';
+import UnderConstruction from './UnderConstruction.jsx';
 
 export default function Locked() {
 
@@ -16,7 +17,7 @@ export default function Locked() {
             {!isUnlocked && (<Code onSuccess={onSuccess} />)}
 
             {isUnlocked && (
-                <p>unlocked</p>
+                <UnderConstruction />
             )}
         </div>
     )

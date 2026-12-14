@@ -201,14 +201,14 @@ function EducationContents() {
       desc: 'Bachelor in Fashion Design & Business',
     },
     {
-      name: 'Hanyang University',
-      year: '2023',
-      desc: 'Digital Marketing Nano-degree',
-    },
-    {
       name: 'Indonesian International Student Mobility Awards (IISMA)',
       year: '2023',
-      desc: 'Fully funded scholarship program from the government',
+      desc: 'Fully funded study-abroad scholarship program from the Indonesian government',
+    },
+    {
+      name: 'Hanyang University',
+      // year: '2023',
+      desc: 'Digital Marketing Nano-degree',
     },
     {
       name: 'Apple Developer Academy',
@@ -221,9 +221,9 @@ function EducationContents() {
       <div className='scroll-container flex-column g-16 p-10 text-bg border'>
         {educationList.map((list, index) => (
           <div className='flex-column g-4' key={index}>
-            <h2>{list.name}</h2>
+            <h2>{list.year}</h2>
             <p>
-              {list.year}
+              <b>{'>'} {list.name}</b>
               <br></br>
               {list.desc}
             </p>
@@ -238,7 +238,7 @@ function ToolsContents() {
   const toolList = [
     { category: 'Design', tools: ['Figma', 'Framer', 'AI', 'PS', 'Fresco'] },
     { category: 'Frontend', tools: ['SwiftUI', 'HTML', 'CSS', 'JS', 'React'] },
-    { category: 'Game', tools: ['Blender', 'Aseprite', 'Unity', 'Logic Pro'] },
+    { category: 'Game', tools: ['Blender', 'Aseprite', 'Unity', 'Godot', 'Logic Pro'] },
     { category: 'Development', tools: ['Git', 'GitHub', 'VS Code', 'Xcode'] },
   ];
 
@@ -288,10 +288,10 @@ function ContactContents() {
   const sounds = useSoundFX();
   const socialsList = [
     { name: 'email', imgLight: emailIcon, imgDark: emailIconDark, link: 'mailto:graciellams38@gmail.com' },
-    { name: 'linkedIn', imgLight: linkedInIcon, imgDark: linkedInIconDark, link: 'https://www.linkedin.com/in/graciella-michelle/' },
     { name: 'instagram', imgLight: instagramIcon, imgDark: instagramIconDark, link: 'https://www.instagram.com/graciella.michelle_/' },
     { name: 'gitHub', imgLight: githubIcon, imgDark: githubIconDark, link: 'https://github.com/grayzm' },
     { name: 'sound cloud', imgLight: soundCloudIcon, imgDark: soundCloudIconDark, link: 'https://soundcloud.com/graciella-782512333' },
+    { name: 'linkedIn', imgLight: linkedInIcon, imgDark: linkedInIconDark, link: 'https://www.linkedin.com/in/graciella-michelle/' },
   ];
 
   return (
