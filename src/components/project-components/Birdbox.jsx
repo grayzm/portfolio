@@ -29,7 +29,18 @@ import headbutt from '../../assets/visuals/birdbox/assets/headbutt.gif';
 import topHit from '../../assets/visuals/birdbox/assets/top-hit.gif';
 import middleLowHit from '../../assets/visuals/birdbox/assets/middle-low-hit.gif';
 
-export default function Birdbox({ folderId, folderName, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
+export default function Birdbox({ 
+    folderId, 
+    folderName, 
+    closeFolder,
+    position,
+    size,
+    onPositionChange,
+    onSizeChange,
+    localZIndex,
+    bringToFront,
+    isShaking }) {
+
     const sounds = useSoundFX();
     const { theme } = useTheme();
 
@@ -72,12 +83,14 @@ export default function Birdbox({ folderId, folderName, closeFolder, defaultPosi
             <Window
                 title={folderName}
                 onClose={() => {
-                    closeFolder(folderName);
+                    closeFolder(folderId);
                     sounds.playClick();
                 }}
                 windowButtons={extraWindowButtons}
-                defaultPosition={defaultPosition}
-                defaultSize={defaultSize}
+                position={position}
+                size={size}
+                onPositionChange={onPositionChange}
+                onSizeChange={onSizeChange}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
                 isShaking={isShaking}

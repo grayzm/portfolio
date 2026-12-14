@@ -14,7 +14,17 @@ import practiceBts from '../../assets/visuals/randrum/practice-bts.webp';
 import createBts from '../../assets/visuals/randrum/create-bts.webp';
 import demoVid from '../../assets/visuals/randrum/demo.mp4';
 
-export default function Randrum({ folderId, folderName, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
+export default function Randrum({ 
+    folderId, 
+    folderName, 
+    closeFolder,
+    position,
+    size,
+    onPositionChange,
+    onSizeChange,
+    localZIndex,
+    bringToFront,
+    isShaking }) {
     const sounds = useSoundFX();
 
     const tools = ['Swift', 'SwiftUI', 'XCode', 'Git', 'GitHub', 'Logic Pro'];
@@ -55,12 +65,14 @@ export default function Randrum({ folderId, folderName, closeFolder, defaultPosi
             <Window
                 title={folderName}
                 onClose={() => {
-                    closeFolder(folderName);
+                    closeFolder(folderId);
                     sounds.playClick();
                 }}
                 windowButtons={extraWindowButtons}
-                defaultPosition={defaultPosition}
-                defaultSize={defaultSize}
+                position={position}
+                size={size}
+                onPositionChange={onPositionChange}
+                onSizeChange={onSizeChange}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
                 isShaking={isShaking}

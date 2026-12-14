@@ -32,7 +32,18 @@ import therapy from '../../assets/visuals/rhysleep/process/therapy.webp';
 import breathingOld from '../../assets/visuals/rhysleep/process/breathing.webp';
 import whiteNoise from '../../assets/visuals/rhysleep/process/white-noise.webp';
 
-export default function Rhysleep({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
+export default function Rhysleep({
+    folderId, 
+    folderName, 
+    closeFolder,
+    position,
+    size,
+    onPositionChange,
+    onSizeChange,
+    localZIndex,
+    bringToFront,
+    isShaking }) {
+
     const sounds = useSoundFX();
 
     const contributions = ['UX research', 'UI design', 'Hi-fi protoyping', 'Quality assurance'];
@@ -74,12 +85,14 @@ export default function Rhysleep({ folderName, key, closeFolder, defaultPosition
             <Window
                 title={folderName}
                 onClose={() => {
-                    closeFolder(folderName);
+                    closeFolder(folderId);
                     sounds.playClick();
                 }}
                 windowButtons={extraWindowButtons}
-                defaultPosition={defaultPosition}
-                defaultSize={defaultSize}
+                position={position}
+                size={size}
+                onPositionChange={onPositionChange}
+                onSizeChange={onSizeChange}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
                 isShaking={isShaking}

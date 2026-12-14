@@ -9,24 +9,18 @@ export default function Window({
     title, 
     children, 
     onClose, 
-    defaultPosition = { top: '10%', left: '10%' }, 
-    defaultSize = { width: 400, height: 300 },
+    position,
+    size,
     windowButtons,
     localZIndex,
     bringToFront,
-    isShaking
+    isShaking,
+    onPositionChange,
+    onSizeChange,
 }) {
     
     const windowRef = React.useRef(null);
 
-    const [position, setPosition] = React.useState({
-        top: defaultPosition?.top || '10%',
-        left: defaultPosition?.left || '10%'
-    })
-    const [size, setSize] = React.useState({
-        width: defaultSize?.width || '400px',
-        height: defaultSize?.height || '300px'
-    });
     const [isResizing, setIsResizing] = React.useState(false);
     const [isDragging, setIsDragging] = React.useState(false);
 
@@ -48,7 +42,7 @@ export default function Window({
             const newTop = Math.max(0, Math.min(window.innerHeight - 100, startTop + deltaY));
             const newLeft = Math.max(0, Math.min(window.innerWidth - 100, startLeft + deltaX));
 
-            setPosition({
+            onPositionChange({
                 top: `${newTop}px`,
                 left: `${newLeft}px`
             });
@@ -78,7 +72,7 @@ export default function Window({
             const newWidth = Math.max(250, startWidth + (moveEvent.clientX - startX));
             const newHeight = Math.max(150, startHeight + (moveEvent.clientY - startY));
 
-            setSize({
+            onSizeChange({
                 width: `${newWidth}px`, 
                 height: `${newHeight}px` 
             });

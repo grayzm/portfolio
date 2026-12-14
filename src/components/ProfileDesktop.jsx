@@ -2,7 +2,7 @@ import React from 'react';
 import '../styles/ProfileDesktop.css';
 import { useTheme } from './Theme.jsx';
 import { useSoundFX } from './useSoundFX.jsx';
-import { DesktopProvider } from './DesktopContext.jsx';
+import { useDesktop } from './DesktopContext.jsx';
 import { motion, AnimatePresence } from 'motion/react';
 import Window from '../components/Window.jsx';
 
@@ -22,6 +22,10 @@ import instagramIconDark from '../assets/icons/instagram-dark.png';
 import soundCloudIconDark from '../assets/icons/soundcloud-dark.png';
 
 export default function ProfileDesktop() {
+  const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
+
+  const profileDesktop = desktops.find(desktop => desktop.id === 'profile');
+
   const sounds = useSoundFX();
 
   const folderContents = {
@@ -37,104 +41,70 @@ export default function ProfileDesktop() {
       id: 'about', 
       name: 'about', 
       type: 'file', 
-      defaultPosition: { top: '5%', left: '10%' }, 
-      defaultSize: { width: '516px', height: '260px' } 
     },
     { 
       id: 'edu', 
       name: 'education-awards-honors', 
       type: 'file', 
-      defaultPosition: { top: '12%', left: '65%' }, 
-      defaultSize: { width: '360px', height: '360px' } 
     },
     { 
       id: 'tools', 
       name: 'tools', 
       type: 'file', 
-      defaultPosition: { top: '22%', left: '42%' }, 
-      defaultSize: { width: '270px', height: '386px' } 
     },
     { 
       id: 'interests', 
       name: 'interests', 
       type: 'file', 
-      defaultPosition: { top: '45%', left: '7%' }, 
-      defaultSize: { width: '460px', height: '284px' } 
     },
     { 
       id: 'contacts', 
       name: 'contact-socials', 
       type: 'folder', 
-      defaultPosition: { top: '65%', left: '60%' }, 
-      defaultSize: { width: '442px', height: '160px' } 
     },
   ];
 
-  const [openFolders, setOpenFolders] = React.useState([
-    { 
-      id: 1, 
-      name: 'about', 
-      type: 'file', 
-      defaultPosition: { top: '5%', left: '10%' }, 
-      defaultSize: { width: '516px', height: '260px' } 
-    },
-    { 
-      id: 5, 
-      name: 'contact-socials', 
-      type: 'folder', 
-      defaultPosition: { top: '65%', left: '60%' }, 
-      defaultSize: { width: '442px', height: '160px' } 
-    },
-  ]);
-
-  const highestZIndex = React.useRef(5);
-
   const openFolder = (folder) => {
-      const isOpened = openFolders.some((f) => f.name === folder.name);
+    const existingWindow = profileDesktop?.windows.find(window => window.id === folder.id);
 
-      highestZIndex.current += 1;
+    if (existingWindow?.isOpened) {
+      bringToFront('profile', folder.id);
+      triggerShake(folder.id);
+      return;
+    }
 
-      if (isOpened) {
-        bringToFront(folder.name);
-        triggerShake(folder.name);
-        return
-      }
-
-      sounds.playClick();
-
-      setOpenFolders((prev) => [...prev, {...folder, zIndex: highestZIndex.current }]);
+    sounds.playClick();
+    openWindow('profile', folder.id);
   };
 
-  const bringToFront = (folderName) => {
-        highestZIndex.current += 1;
-        setOpenFolders((prev) =>
-            prev.map((folder) =>
-                folder.name === folderName
-                    ? { ...folder, zIndex: highestZIndex.current }
-                    : folder
-            )
-        )
-  }
+  const closeFolder = (windowId) => {
+    closeWindow('profile', windowId);
+  };
 
-  const [shakeFolder, setShakeFolder] = React.useState(null)
-  function triggerShake(folderName) {
-    const isOpened = openFolders.some ((f) => f.name === folderName);
+  const bringToFront = (windowId) => {
+    bringWindowToFront('profile', windowId);
+  };
+
+  const updatePosition = (windowId, position) => {
+    updateWindow('profile', windowId, { position });
+  };
+
+  const updateSize = (windowId, size) => {
+    updateWindow('profile', windowId, { size });
+  };
+
+  const [shakeFolder, setShakeFolder] = React.useState(null);
+  function triggerShake(windowId) {
+    const isOpened = profileDesktop?.windows.some(window => window.id === windowId && window.isOpened);
 
     if (!isOpened) return
 
-    setShakeFolder(folderName);
+    setShakeFolder(windowId);
+
     setTimeout(() => {
         setShakeFolder(null)
     }, 400);
   }
-
-  const closeFolder = (folderName) => {
-    setOpenFolders((prev) => prev.filter((folder) => folder.name !== folderName));
-  };
-
-  React.useEffect(() => {
-    console.log("State updated successfully:", openFolders);
-  }, [openFolders]);
 
   return (
     <div className='profile-desktop'>
@@ -159,27 +129,36 @@ export default function ProfileDesktop() {
 
       <div className='window-container'>
         <AnimatePresence>
-          {openFolders.map((folder) => {
-            const SelectedContent = folderContents[folder.name];
+          {profileDesktop?.windows
+            .filter(window => window.isOpened)
+            .map(window => {
+              const folder = folders.find(folder => folder.id === window.id);
 
-            return (
-              <Window 
-                key={folder.name}
-                id={folder.id}
-                title={folder.name}
-                onClose={() => {
-                  closeFolder(folder.name);
-                  sounds.playClick();
-                }}
-                defaultPosition={folder.defaultPosition}
-                defaultSize={folder.defaultSize}
-                localZIndex={folder.zIndex || 5}
-                bringToFront={() => bringToFront(folder.name)}
-                isShaking={shakeFolder === folder.name}
-              >
-                <SelectedContent />
-              </Window>
-            );
+              if (!folder) return null;
+
+              const SelectedContent = folderContents[folder.name];
+
+              if (!SelectedContent) return null;
+
+              return (
+                <Window 
+                  key={window.id}
+                  title={folder.name}
+                  onClose={() => {
+                    closeFolder(window.id);
+                    sounds.playClick();
+                  }}
+                  position={window.position}
+                  size={window.size}
+                  onPositionChange={(position) => updatePosition(window.id, position)}
+                  onSizeChange={(size) => updateSize(window.id, size)}
+                  localZIndex={window.zIndex}
+                  bringToFront={() => bringToFront(window.id)}
+                  isShaking={shakeFolder === window.id}
+                >
+                  <SelectedContent />
+                </Window>
+              );
           })}
         </AnimatePresence>
       </div>

@@ -20,7 +20,18 @@ import environment from '../../assets/visuals/street-swipe/assets/environment.we
 import ui from '../../assets/visuals/street-swipe/assets/ui.webp';
 import animations from '../../assets/visuals/street-swipe/assets/animations.mp4';
 
-export default function StreetSwipe({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
+export default function StreetSwipe({
+    folderId, 
+    folderName, 
+    closeFolder,
+    position,
+    size,
+    onPositionChange,
+    onSizeChange,
+    localZIndex,
+    bringToFront,
+    isShaking }) {
+
     const sounds = useSoundFX();
 
     const contributions = ['Asset production', 'UI/UX design', 'Music composition', 'Concept Development', 'Quality assurance'];
@@ -62,12 +73,14 @@ export default function StreetSwipe({ folderName, key, closeFolder, defaultPosit
             <Window
                 title={folderName}
                 onClose={() => {
-                    closeFolder(folderName);
+                    closeFolder(folderId);
                     sounds.playClick();
                 }}
                 windowButtons={extraWindowButtons}
-                defaultPosition={defaultPosition}
-                defaultSize={defaultSize}
+                position={position}
+                size={size}
+                onPositionChange={onPositionChange}
+                onSizeChange={onSizeChange}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
                 isShaking={isShaking}

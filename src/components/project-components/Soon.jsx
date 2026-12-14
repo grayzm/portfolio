@@ -53,7 +53,18 @@ import lv1Sketch from '../../assets/visuals/soon/process/lv1-sketch.webp';
 import lv2Sketch from '../../assets/visuals/soon/process/lv2-sketch.webp';
 import lv3Sketch from '../../assets/visuals/soon/process/lv3-sketch.webp';
 
-export default function Soon({ folderName, key, closeFolder, defaultPosition, defaultSize, localZIndex, bringToFront, isShaking }) {
+export default function Soon({
+    folderId, 
+    folderName, 
+    closeFolder,
+    position,
+    size,
+    onPositionChange,
+    onSizeChange,
+    localZIndex,
+    bringToFront,
+    isShaking }) {
+
     const sounds = useSoundFX();
 
     const contributions = ['Environmental art', 'Level design', 'UI/UX design', 'Concept development', 'Music composition', 'Quality assurance'];
@@ -95,12 +106,14 @@ export default function Soon({ folderName, key, closeFolder, defaultPosition, de
             <Window
                 title={folderName}
                 onClose={() => {
-                    closeFolder(folderName);
+                    closeFolder(folderId);
                     sounds.playClick();
                 }}
                 windowButtons={extraWindowButtons}
-                defaultPosition={defaultPosition}
-                defaultSize={defaultSize}
+                position={position}
+                size={size}
+                onPositionChange={onPositionChange}
+                onSizeChange={onSizeChange}
                 localZIndex={localZIndex}
                 bringToFront={bringToFront}
                 isShaking={isShaking}

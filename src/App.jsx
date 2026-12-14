@@ -2,7 +2,7 @@ import React from 'react'
 import './App.css'
 import { ThemeProvider } from './components/Theme.jsx';
 import { AudioProvider } from './components/AudioContext.jsx';
-import { DesktopProvider } from './components/DesktopContext.jsx';
+import { DesktopProvider, useDesktop } from './components/DesktopContext.jsx';
 import TopPanel from './components/TopPanel.jsx';
 import Dock from './components/Dock.jsx';
 
@@ -14,7 +14,9 @@ import Locked from './components/Locked.jsx';
 import UnderConstruction from './components/UnderConstruction.jsx'
 import PlaygroundDesktop from './components/PlaygroundDesktop.jsx';
 
-function App() {
+function AppContent() {
+
+  const { currentDesktop, setCurrentDesktop } = useDesktop();
 
   const desktops = [
     { id: 'about', name: 'about', icon: IdCard, isLocked: false },
@@ -30,28 +32,33 @@ function App() {
     playground: <PlaygroundDesktop />,
     locked: <Locked />,
   }
-  const [activeDesktop, setActiveDesktop] = React.useState('about');
 
   return (
     <div className='app-container'>
       <ThemeProvider>
         <AudioProvider>
-          <DesktopProvider>
             <TopPanel />
             <div className='main'>
               <Dock 
                 desktopList={desktops}
-                activeDesktop={activeDesktop}
-                setActiveDesktop={setActiveDesktop}
+                activeDesktop={currentDesktop}
+                setActiveDesktop={setCurrentDesktop}
               />
               <div className='desktop-container'>
-                {desktopComponents[activeDesktop] || <UnderConstruction />}
+                {desktopComponents[currentDesktop] || <UnderConstruction />}
               </div>
             </div>
-          </DesktopProvider>
         </AudioProvider>
       </ThemeProvider>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <DesktopProvider>
+      <AppContent />
+    </DesktopProvider>
   )
 }
 

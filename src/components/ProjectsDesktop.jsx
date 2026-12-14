@@ -21,7 +21,7 @@ import RhysleepContents from '../components/project-components/Rhysleep.jsx';
 
 export default function ProjectsDesktop() {
 
-    const { currentDesktop, setCurrentDesktop, desktops, setDesktops } = useDesktop();
+    const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
 
     const sounds = useSoundFX();
 
@@ -41,8 +41,8 @@ export default function ProjectsDesktop() {
             type: 'app', 
             iconType: 'img', 
             icon: randrumIcon, 
-            defaultPosition: { top: '3%', left: '5%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '3%', left: '10%' },
+            defaultSize: { width: '70vw', height: '64vh' },
         },
         { 
             id: 'soon', 
@@ -50,8 +50,8 @@ export default function ProjectsDesktop() {
             type: 'game', 
             iconType: 'img', 
             icon: soonIcon,
-            defaultPosition: { top: '5%', left: '8%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '5%', left: '12%' },
+            defaultSize: { width: '77vw', height: '60vh' },
         },
         { 
             id: 'ubook', 
@@ -59,17 +59,17 @@ export default function ProjectsDesktop() {
             type: 'app', 
             iconType: 'img', 
             icon: ubookIcon,
-            defaultPosition: { top: '8%', left: '6%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '12%', left: '15%' },
+            defaultSize: { width: '60vw', height: '64vh' },
         },
         { 
-            id: 'streetswipe', 
+            id: 'streetSwipe', 
             name: 'street-swipe', 
             type: 'game', 
             iconType: 'img', 
             icon: streetSwipeIcon, 
-            defaultPosition: { top: '4%', left: '10%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '16%', left: '20%' },
+            defaultSize: { width: '60vw', height: '64vh' },
         },
         { 
             id: 'birdbox', 
@@ -77,8 +77,8 @@ export default function ProjectsDesktop() {
             type: 'game', 
             iconType: 'img', 
             icon: birdboxIcon, 
-            defaultPosition: { top: '6%', left: '12%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '6%', left: '22%' },
+            defaultSize: { width: '64vw', height: '66vh' },
         },
         { 
             id: 'rhysleep', 
@@ -86,78 +86,60 @@ export default function ProjectsDesktop() {
             type: 'app', 
             iconType: 'img', 
             icon: rhysleepIcon, 
-            defaultPosition: { top: '7%', left: '9%' },
-            defaultSize: { width: '80vw', height: '80vh' },
+            defaultPosition: { top: '18%', left: '24%' },
+            defaultSize: { width: '60vw', height: '64vh' },
         },
-        // { id: 7, name: 'personal-website', type: 'web', iconType: 'code', icon: FileCode },
     ]
 
-    const [openFolders, setOpenFolders] = React.useState([]);
-
-    React.useEffect(() => {
-        console.log('openFolders:', openFolders);
-        
-        setDesktops(prev =>
-            prev.map(desktop => {
-                if (desktop.id === 'projects') {
-                    desktop.windows.map((window) => {
-                        if (window.id === 'randrum') {
-                            [...prev, {isOpened: true}]
-                        }
-                        return window
-                    })
-                }
-                return desktop
-            })
-        )
-
-        const projectsDesktop = desktops.find(desktop => desktop.id === 'projects');
-        console.log('projectsDesktop:', projectsDesktop.windows);
-    },[openFolders]);
+    const projectsDesktop = desktops.find(desktop => desktop.id === 'projects');
 
     const highestZIndex = React.useRef(5);
 
     const openFolder = (folder) => {
-        const isOpened = openFolders.some((f) => f.name === folder.name);
+        const existingWindow = desktops
+        .find(desktop => desktop.id === 'projects')
+        ?.windows.find(window => window.id === folder.id);
 
-        highestZIndex.current += 1;
-
-        if (isOpened) {
-            bringToFront(folder.name);
-            triggerShake(folder.name);
-            return
+        if (existingWindow?.isOpened) {
+            bringToFront(folder.id);
+            triggerShake(folder.id);
+            return;
         }
 
         sounds.playClick();
-
-        setOpenFolders((prev) => [...prev, {...folder, zIndex: highestZIndex.current }]);
+        openWindow('projects', folder.id);
     };
 
-    const bringToFront = (folderName) => {
-        highestZIndex.current += 1;
-        setOpenFolders((prev) =>
-            prev.map((folder) =>
-                folder.name === folderName
-                    ? { ...folder, zIndex: highestZIndex.current }
-                    : folder
-            )
-        )
-    }
+    const closeFolder = (windowId) => {
+        closeWindow('projects', windowId);
+    };
+
+    const bringToFront = (windowId) => {
+        bringWindowToFront('projects', windowId);
+    };
 
     const [shakeFolder, setShakeFolder] = React.useState(null)
-        function triggerShake(folderName) {
-            const isOpened = openFolders.some ((f) => f.name === folderName);
         
-            if (!isOpened) return
-        
-            setShakeFolder(folderName);
-            setTimeout(() => {
-                setShakeFolder(null)
-            }, 400);
+    function triggerShake(windowId) {
+        const isOpened = desktops
+            .find(desktop => desktop.id === 'projects')
+            ?.windows.some(window => window.id === windowId && window.isOpened);
+    
+        if (!isOpened) return;
+    
+        setShakeFolder(windowId);
+
+        setTimeout(() => {
+            setShakeFolder(null)
+        }, 400);
     }
 
-    const closeFolder = (folderName) => {
-        setOpenFolders((prev) => prev.filter((folder) => folder.name !== folderName));
+    const updatePosition = (windowId, position) => {
+        updateWindow('projects', windowId, { position });
+    };
+
+    const updateSize = (windowId, size) => {
+        updateWindow('projects', windowId, { size });
     };
 
     return (
@@ -186,24 +168,32 @@ export default function ProjectsDesktop() {
 
             <div className='window-container'>
                 <AnimatePresence>
-                    {openFolders.map((folder) => {
-                        const SelectedContent = folderContents[folder.name];
+                    {projectsDesktop?.windows
+                        .filter(window => window.isOpened)
+                        .map(window => {
+                            const folder = folders.find(folder => folder.id === window.id);
 
-                        if (!SelectedContent) return null;
+                            if (!folder) return null;
 
-                        return (
-                            <SelectedContent 
-                                key={folder.id} 
-                                folderid={folder.id} 
-                                folderName={folder.name} 
-                                closeFolder={closeFolder}
-                                defaultPosition={folder.defaultPosition}
-                                defaultSize={folder.defaultSize}
-                                localZIndex={folder.zIndex || 5}
-                                bringToFront={() => bringToFront(folder.name)}
-                                isShaking={shakeFolder === folder.name}
-                            />
-                        )
+                            const SelectedContent = folderContents[folder.name];
+
+                            if (!SelectedContent) return null;
+
+                            return (
+                                <SelectedContent 
+                                    key={window.id} 
+                                    folderId={folder.id} 
+                                    folderName={folder.name} 
+                                    closeFolder={closeFolder}
+                                    position={window.position}
+                                    size={window.size}
+                                    onPositionChange={(position) => updatePosition(window.id, position)}
+                                    onSizeChange={(size) => updateSize(window.id, size)}
+                                    localZIndex={window.zIndex}
+                                    bringToFront={() => bringToFront(window.id)}
+                                    isShaking={shakeFolder === window.id}
+                                />
+                            );
                     })}
                 </AnimatePresence>
             </div>

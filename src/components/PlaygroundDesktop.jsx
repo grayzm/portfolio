@@ -2,67 +2,71 @@ import React from 'react';
 import { useSoundFX } from './useSoundFX.jsx';
 import { motion, AnimatePresence } from 'motion/react';
 import Window from '../components/Window.jsx';
+import { useDesktop } from './DesktopContext.jsx'
 
 import { FileCode, FolderClosed } from 'lucide-react';
 import daduckIcon from '../assets/icons/daduck-icon.png';
 
 export default function PlaygroundDesktop() {
+    const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
+
+    const playgroundDesktop = desktops.find(desktop => desktop.id === 'playground');
+
+
     const sounds = useSoundFX();
 
     const projects = [
         {
-            id: 'dd',
+            id: 'daduck',
             name: 'da-duck',
             src: 'https://grayzm.github.io/Da-duck/',
             title: 'Da-duck word guess game',
             iconType: 'img',
             icon: daduckIcon,
-            defaultPosition: { top: '8%', left: '6%' },
-            defaultSize: { width: 'fit-content', height: 'fit-content' },
         },
     ];
 
-    const [openFolders, setOpenFolders] = React.useState([]);
+    const openFolder = (project) => {
+        const existingWindow = playgroundDesktop?.windows.find(window => window.id === project.id);
     
-    const highestZIndex = React.useRef(5);
-
-    const openFolder = (folder) => {
-        highestZIndex.current += 1;
-        
-        setOpenFolders((prev) => {
-            const isOpened = prev.some((f) => f.name === folder.name);
-
-            if (!isOpened) {
-                sounds.playClick();
-                return [...prev, {...folder, zIndex: highestZIndex.current }];
-            }
-
-            return prev.map((f) =>
-                f.name === folder.name
-                    ? { ...f, zIndex: highestZIndex.current }
-                    : f
-            );
-        });
-    };
-
-    const bringToFront = (folderName) => {
-        highestZIndex.current += 1;
-        setOpenFolders((prev) =>
-            prev.map((folder) =>
-                folder.name === folderName
-                    ? { ...folder, zIndex: highestZIndex.current }
-                    : folder
-            )
-        )
-    }
-
-    const closeFolder = (folderName) => {
-        setOpenFolders((prev) => prev.filter((folder) => folder.name !== folderName));
-    };
-
-    React.useEffect(() => {
-        console.log("State updated successfully:", openFolders);
-    }, [openFolders]);
+        if (existingWindow?.isOpened) {
+          bringToFront(project.id);
+          triggerShake(project.id);
+          return;
+        }
+    
+        sounds.playClick();
+        openWindow('playground', project.id);
+      };
+    
+      const closeFolder = (windowId) => {
+        closeWindow('playground', windowId);
+      };
+    
+      const bringToFront = (windowId) => {
+        bringWindowToFront('playground', windowId);
+      };
+    
+      const updatePosition = (windowId, position) => {
+        updateWindow('playground', windowId, { position });
+      };
+    
+      const updateSize = (windowId, size) => {
+        updateWindow('playground', windowId, { size });
+      };
+    
+      const [shakeFolder, setShakeFolder] = React.useState(null);
+      function triggerShake(windowId) {
+        const isOpened = playgroundDesktop?.windows.some(window => window.id === windowId && window.isOpened);
+    
+        if (!isOpened) return
+    
+        setShakeFolder(windowId);
+    
+        setTimeout(() => {
+            setShakeFolder(null)
+        }, 400);
+      }
 
     return (
         <div className='playground-desktop'>
@@ -90,25 +94,32 @@ export default function PlaygroundDesktop() {
 
             <div className='window-container'>
                 <AnimatePresence>
-                    {openFolders.map((folder) => {
+                    {playgroundDesktop?.windows
+                        .filter(window => window.isOpened)
+                        .map(window => {
+                            const project = projects.find(project => project.id === window.id);
 
-                    return (
-                        <Window 
-                            key={folder.name}
-                            id={folder.id}
-                            title={folder.name}
-                            onClose={() => {
-                                closeFolder(folder.name);
-                                sounds.playClick();
-                            }}
-                            defaultPosition={folder.defaultPosition}
-                            defaultSize={folder.defaultSize}
-                            localZIndex={folder.zIndex || 5}
-                            bringToFront={() => bringToFront(folder.name)}
-                        >
-                            <iframe className='full' src={folder.src} title={folder.title}></iframe>
-                        </Window>
-                    );
+                            if (!project) return null;
+
+                        return (
+                            <Window 
+                                key={window.id}
+                                title={project.name}
+                                onClose={() => {
+                                    closeFolder(window.id);
+                                    sounds.playClick();
+                                }}
+                                position={window.position}
+                                size={window.size}
+                                onPositionChange={(position) => updatePosition(window.id, position)}
+                                onSizeChange={(size) => updateSize(window.id, size)}
+                                localZIndex={window.zIndex}
+                                bringToFront={() => bringToFront(window.id)}
+                                isShaking={shakeFolder === window.id}
+                            >
+                                <iframe className='full' src={project.src} title={project.title}></iframe>
+                            </Window>
+                        );
                     })}
                 </AnimatePresence>
             </div>
