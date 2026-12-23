@@ -21,7 +21,7 @@ import RhysleepContents from '../components/project-components/Rhysleep.jsx';
 
 export default function ProjectsDesktop() {
 
-    const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
+    const { desktops, openLinkedWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
 
     const sounds = useSoundFX();
 
@@ -107,7 +107,7 @@ export default function ProjectsDesktop() {
         }
 
         sounds.playClick();
-        openWindow('projects', folder.id);
+        openLinkedWindow('projects', folder.id);
     };
 
     const closeFolder = (windowId) => {

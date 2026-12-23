@@ -15,7 +15,6 @@
     height: 100%;
     padding: 10px;
     border: solid 1px var(--border);
-    border-right: none;
     background: var(--text-bg);
 }
 

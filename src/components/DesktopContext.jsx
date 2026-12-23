@@ -144,6 +144,33 @@ export function DesktopProvider({children}) {
         );
     };
 
+    const openWindowFromURL = (desktopId, windowId) => {
+        const desktop = desktops.find((desktop) => desktop.id === desktopId);
+
+        const windowExists = desktop?.windows.some((window) => window.id === windowId);
+
+        if (!windowExists) return;
+
+        setCurrentDesktop(desktopId);
+        openWindow(desktopId, windowId);
+    };
+
+    React.useEffect(() => {
+        const hash = window.location.hash.slice(1);
+
+        if (!hash) return;
+
+        const [desktopId, windowId] = hash.split('/');
+
+        openWindowFromURL(desktopId, windowId);
+    })
+
+    const openLinkedWindow = (desktopId, windowId) => {
+        openWindow(desktopId, windowId);
+
+        window.history.pushState(null, '',`#${desktopId}/${windowId}`);
+    }
+
     const closeWindow = (desktopId, windowId) => {
         setDesktops(prev =>
             prev.map(desktop => {
@@ -207,10 +234,10 @@ export function DesktopProvider({children}) {
                 setCurrentDesktop,
                 desktops,
                 setDesktops,
-                openWindow,
                 closeWindow,
                 bringWindowToFront,
                 updateWindow,
+                openLinkedWindow,
             }}
         >
             {children}
