@@ -12,7 +12,6 @@ export default function PlaygroundDesktop() {
 
     const playgroundDesktop = desktops.find(desktop => desktop.id === 'playground');
 
-
     const sounds = useSoundFX();
 
     const projects = [

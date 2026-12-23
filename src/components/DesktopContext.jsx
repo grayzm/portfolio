@@ -118,7 +118,7 @@ export function DesktopProvider({children}) {
         }
     ]);
 
-    const [currentDesktop, setCurrentDesktop] = React.useState('about');
+    const [currentDesktop, setCurrentDesktop] = React.useState('profile');
     const highestZIndex = React.useRef(5);
 
     const openWindow = (desktopId, windowId) => {
@@ -163,7 +163,7 @@ export function DesktopProvider({children}) {
         const [desktopId, windowId] = hash.split('/');
 
         openWindowFromURL(desktopId, windowId);
-    })
+    }, []);
 
     const openLinkedWindow = (desktopId, windowId) => {
         openWindow(desktopId, windowId);

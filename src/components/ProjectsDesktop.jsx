@@ -93,8 +93,6 @@ export default function ProjectsDesktop() {
 
     const projectsDesktop = desktops.find(desktop => desktop.id === 'projects');
 
-    const highestZIndex = React.useRef(5);
-
     const openFolder = (folder) => {
         const existingWindow = desktops
         .find(desktop => desktop.id === 'projects')
