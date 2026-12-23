@@ -19,7 +19,7 @@ function AppContent() {
   const { currentDesktop, setCurrentDesktop } = useDesktop();
 
   const desktops = [
-    { id: 'about', name: 'about', icon: IdCard, isLocked: false },
+    { id: 'profile', name: 'profile', icon: IdCard, isLocked: false },
     { id: 'projects', name: 'projects', icon: BriefcaseBusiness, isLocked: false },
     { id: 'playground', name: 'playground', icon: Gamepad2, isLocked: false },
     { id: 'documentations', name: 'documentations', icon: LibraryBig, isLocked: false },
@@ -27,7 +27,7 @@ function AppContent() {
   ];
 
   const desktopComponents = {
-    about: <ProfileDesktop />,
+    profile: <ProfileDesktop />,
     projects: <ProjectsDesktop />,
     playground: <PlaygroundDesktop />,
     locked: <Locked />,
