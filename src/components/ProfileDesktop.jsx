@@ -22,7 +22,7 @@ import instagramIconDark from '../assets/icons/instagram-dark.png';
 import soundCloudIconDark from '../assets/icons/soundcloud-dark.png';
 
 export default function ProfileDesktop() {
-  const { desktops, openLinkedWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
+  const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
 
   const profileDesktop = desktops.find(desktop => desktop.id === 'profile');
 
@@ -74,7 +74,7 @@ export default function ProfileDesktop() {
     }
 
     sounds.playClick();
-    openLinkedWindow('profile', folder.id);
+    openWindow('profile', folder.id);
   };
 
   const closeFolder = (windowId) => {

@@ -22,6 +22,7 @@ export default function Dock({ desktopList }) {
                     key={index}
                     onClick={() => {
                         if (currentDesktop !== desktop.id) {
+                          window.history.pushState(null, '',`#${desktop.id}`);
                           sounds.playTok();
                         }
                         setCurrentDesktop(desktop.id);

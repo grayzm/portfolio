@@ -165,11 +165,11 @@ export function DesktopProvider({children}) {
         openWindowFromURL(desktopId, windowId);
     }, []);
 
-    const openLinkedWindow = (desktopId, windowId) => {
-        openWindow(desktopId, windowId);
+    // const openLinkedWindow = (desktopId, windowId) => {
+    //     openWindow(desktopId, windowId);
 
-        window.history.pushState(null, '',`#${desktopId}/${windowId}`);
-    }
+    //     window.history.pushState(null, '',`#${desktopId}/${windowId}`);
+    // }
 
     const closeWindow = (desktopId, windowId) => {
         setDesktops(prev =>
@@ -234,10 +234,10 @@ export function DesktopProvider({children}) {
                 setCurrentDesktop,
                 desktops,
                 setDesktops,
+                openWindow,
                 closeWindow,
                 bringWindowToFront,
                 updateWindow,
-                openLinkedWindow,
             }}
         >
             {children}

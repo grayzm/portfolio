@@ -8,7 +8,7 @@ import { FileCode, FolderClosed } from 'lucide-react';
 import daduckIcon from '../assets/icons/daduck-icon.png';
 
 export default function PlaygroundDesktop() {
-    const { desktops, openLinkedWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
+    const { desktops, openWindow, closeWindow, bringWindowToFront, updateWindow } = useDesktop();
 
     const playgroundDesktop = desktops.find(desktop => desktop.id === 'playground');
 
@@ -35,7 +35,7 @@ export default function PlaygroundDesktop() {
         }
     
         sounds.playClick();
-        openLinkedWindow('playground', project.id);
+        openWindow('playground', project.id);
       };
     
       const closeFolder = (windowId) => {
